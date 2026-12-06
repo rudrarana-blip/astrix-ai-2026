@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astrix AI – Learn. Read. Grow.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, hopeful, premium — a children's storybook printed for a night sky
+   IDEA: the night-sky storybook from the Astrix slides: stars, letters, a gold guiding star
+   PICTURE: a phone showing the AI buddy listening to a child read, under stars
+   COLOUR and TYPE: deep navy night, gold star accent, soft violet; Playfair Display + Inter
+   LAYOUT: sticky nav, hero with phone, problem, how it works, pitch video, team, contact */
+:root{color-scheme:dark;--bg:#0B0A2A;--bg2:#12114A;--card:rgba(255,255,255,.06);--line:rgba(233,196,106,.35);--ink:#F4F2FF;--mute:#C3C0DD;--gold:#E9C46A;--violet:#9C8CFF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px)}
+p{margin:0}
+a{color:var(--gold)}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--gold);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--gold);color:#1B1A45}
+.btn.ghost{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:rgba(11,10,42,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(233,196,106,.18)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.16em;color:var(--gold);text-decoration:none;font-size:15px}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap;align-items:center}
+.links a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+.links a:hover{color:var(--gold)}
+.links .btn{min-height:40px;padding:0 18px;color:#1B1A45}
+@media(max-width:760px){.links a:not(.btn){display:none}}
+</style>
+<nav aria-label="Main">
+<div class="wrap" style="max-width:1280px">
+<a class="logo" href="#top"><svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 1C16.5 11 19 13.5 29 15 19 16.5 16.5 19 15 29 13.5 19 11 16.5 1 15 11 13.5 13.5 11 15 1Z" fill="#E9C46A"/></svg>ASTRIX AI</a>
+<div class="links"><a href="#problem">Problem</a><a href="#how">How it works</a><a href="#pitch">Pitch video</a><a href="#team">Team</a><a class="btn solid" href="#contact">Book a free demo</a></div>
+</div>
+</nav>
+
+<style>
+.hero{position:relative;background:radial-gradient(circle at 15% 20%,rgba(122,60,200,.45),transparent 40%),radial-gradient(circle at 85% 80%,rgba(40,90,220,.4),transparent 42%),var(--bg);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,80px);font-weight:800}
+.hero h1 em{color:var(--gold);font-style:italic}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-size:14px;margin-bottom:22px}
+.hero .lead{margin:22px 0 32px;font-size:19px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:36px;color:var(--mute);font-size:15px}
+.facts b{color:var(--ink)}
+.stage{position:relative;display:grid;place-items:center;min-height:540px}
+.stage .glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(233,196,106,.22),transparent 65%)}
+.letters span{position:absolute;font:800 90px 'Playfair Display',serif;color:rgba(233,196,106,.12)}
+.phone{position:relative;width:270px;border-radius:40px;padding:12px;background:#15133F;border:2px solid rgba(233,196,106,.7);box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 70px rgba(233,196,106,.15);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.screen{background:#FBF7EE;border-radius:30px;padding:22px 18px;color:#1B1A45;display:grid;gap:14px}
+.bar{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#5C5A80}
+.bar b{background:#2E9E6B;color:#fff;padding:3px 10px;border-radius:999px}
+.story{background:#fff;border:2px solid #F0E3BE;border-radius:16px;padding:18px;font:700 22px/1.35 'Playfair Display',serif;text-align:center}
+.story u{text-decoration-color:#D94F6A;text-decoration-thickness:3px}
+.mic{justify-self:center;width:74px;height:74px;border-radius:50%;background:rgba(233,196,106,.3);display:grid;place-items:center}
+.mic div{width:50px;height:50px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.feedback{background:#E9F7EF;border-radius:12px;padding:10px 12px;font-size:13px;color:#1E6B47}
+.stars{font-size:13px;color:#5C5A80;text-align:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.stage{min-height:480px}}
+</style>
+<header class="hero band" id="top">
+<div class="wrap">
+<div>
+<div class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>AI Voice Reading Buddy for Class 1–8</div>
+<h1>Every child can learn to <em>read.</em></h1>
+<p class="lead">Astrix AI is a simple app that listens to children read aloud, gently corrects mistakes and gives easy maths practice — in their own language, even without internet.</p>
+<div class="cta"><a class="btn solid" href="#contact">Book a free demo</a><a class="btn ghost" href="#pitch">Watch our pitch</a></div>
+<div class="facts"><span><b>Local languages</b> · Hindi, English, Marathi, Tamil</span><span><b>Works offline</b> on low-cost phones</span></div>
+</div>
+<div class="stage" aria-label="App preview: the AI buddy listening to a child read">
+<div class="glow"></div>
+<div class="letters" aria-hidden="true"><span style="left:4%;top:6%">A</span><span style="right:6%;top:14%">B</span><span style="left:10%;bottom:6%">C</span><span style="right:4%;bottom:10%">1</span></div>
+<div class="phone">
+<div class="screen">
+<div class="bar"><span>Reading · Level 3</span><b>Hindi / English</b></div>
+<div class="story">The cat sat on the big <u>mat.</u></div>
+<div class="mic"><div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B1A45" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div></div>
+<div class="stars">Listening…</div>
+<div class="feedback"><b>Great try!</b> Say “mat” again slowly.</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<style>
+.problem{background:var(--bg2)}
+.problem .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.stat{border:1px solid var(--line);border-radius:24px;padding:36px;background:var(--card)}
+.big{font:800 clamp(64px,9vw,104px)/1 'Playfair Display',serif;color:var(--gold)}
+.stat p{font-size:19px;margin-top:10px}
+.stat small{display:block;color:var(--mute);margin-top:18px;font-size:13px}
+.pains{display:grid;gap:12px;margin-top:26px}
+.pains div{display:flex;gap:12px;align-items:flex-start;color:var(--mute)}
+.pains b{color:var(--ink)}
+@media(max-width:860px){.problem .wrap{grid-template-columns:1fr}}
+</style>
+<section class="problem band" id="problem">
+<div class="wrap">
+<div>
+<h2>Too many children move up a class without learning the basics.</h2>
+<p class="lead" style="margin-top:18px">When reading and simple maths are missed early, every subject gets harder. Children fall behind, lose confidence and some leave school.</p>
+<div class="pains">
+<div><span aria-hidden="true">✦</span><span><b>No personal help.</b> Classes are big; teachers can't sit with every child.</span></div>
+<div><span aria-hidden="true">✦</span><span><b>Fear of asking doubts.</b> Shy children stay quiet and stay stuck.</span></div>
+<div><span aria-hidden="true">✦</span><span><b>Tuition is costly.</b> Many families can't afford a private tutor.</span></div>
+</div>
+</div>
+<div class="stat">
+<div class="big">76%</div>
+<p>of Class 3 children in rural India can't read a Class 2 story — and only 33.7% can do subtraction.</p>
+<small>Source: ASER 2024 (Rural) Report, Pratham Education Foundation, Jan 2025</small>
+</div>
+</div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.step{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--card)}
+.num{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#1B1A45;display:grid;place-items:center;font-weight:700;margin-bottom:18px}
+.step h3{font-size:24px;margin-bottom:8px}
+.step p{color:var(--mute)}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.feat{display:flex;gap:14px;padding:20px;border-radius:18px;background:rgba(156,140,255,.08)}
+.feat svg{flex:none}
+.feat b{display:block;margin-bottom:2px}
+.feat span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.steps,.feats{grid-template-columns:1fr}}
+</style>
+<section class="band" id="how">
+<div class="wrap">
+<h2>How Astrix AI works</h2>
+<p class="lead" style="margin-top:14px">Like a patient tutor in every child's pocket — fun, judgment-free and at their own pace.</p>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>Choose language &amp; class</h3><p>Children pick their language and class. The app starts at the right level for them.</p></div>
+<div class="step"><div class="num">2</div><h3>Read aloud — AI listens</h3><p>Speech recognition hears every word and gently helps with the ones they miss.</p></div>
+<div class="step"><div class="num">3</div><h3>Practise maths</h3><p>Level-based maths with pictures and stars makes numbers feel like a game.</p></div>
+</div>
+<div class="feats">
+<div class="feat"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M9 3v2M5 9c1.5 4 5 7 9 8M13 9c-1.5 4-5 7-9 8M14 21l4-10 4 10M15.5 18h5"/></svg><div><b>Local languages</b><span>Learn in the language spoken at home.</span></div></div>
+<div class="feat"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></svg><div><b>Works offline</b><span>Runs on low-cost phones, no data needed.</span></div></div>
+<div class="feat"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><div><b>Adapts to each child</b><span>Lessons get easier or harder as they learn.</span></div></div>
+<div class="feat"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><div><b>Stars &amp; rewards</b><span>Children earn stars and want to practise daily.</span></div></div>
+<div class="feat"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div><b>Reports for parents</b><span>Simple progress updates, level by level.</span></div></div>
+<div class="feat"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><div><b>Judgment-free</b><span>No fear of mistakes — just gentle feedback.</span></div></div>
+</div>
+</div>
+</section>
+
+<style>
+.pitch{background:var(--bg2)}
+.pitch .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.vid{justify-self:center;width:min(340px,100%);border-radius:28px;overflow:hidden;border:2px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.5);background:#000}
+.vid video{display:block;width:100%;aspect-ratio:9/16;background:#000}
+.who{display:grid;gap:14px;margin-top:26px}
+.who div{padding:16px 20px;border-radius:16px;background:var(--card);border:1px solid rgba(233,196,106,.2)}
+.who b{color:var(--gold)}
+@media(max-width:860px){.pitch .wrap{grid-template-columns:1fr}}
+</style>
+<section class="pitch band" id="pitch">
+<div class="wrap">
+<div>
+<h2>Watch our 45-second pitch</h2>
+<p class="lead" style="margin-top:16px">Our founder explains how Astrix AI helps children who struggle with reading and maths.</p>
+<div class="who">
+<div><b>For students</b> — Class 1 to 8 children, especially in rural and government schools.</div>
+<div><b>For parents</b> — an affordable helper at home, with easy progress reports.</div>
+<div><b>For schools</b> — personalised practice for every child, in every classroom.</div>
+</div>
+</div>
+<div class="vid"><video controls playsinline preload="metadata" poster="img/poster.jpg"><source src="pitch.mp4" type="video/mp4">Your browser can't play this video.</video></div>
+</div>
+</section>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.member{text-align:center;padding:30px 24px;border-radius:24px;border:1px solid var(--line);background:var(--card)}
+.member.lead-card{border:2px solid var(--gold);box-shadow:0 0 60px rgba(233,196,106,.15)}
+.member img{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--gold);outline:1px solid var(--line);outline-offset:6px}
+.member h3{font-size:26px;margin:22px 0 10px}
+.role{display:inline-block;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.06em;border:1px solid var(--gold);color:var(--gold)}
+.lead-card .role{background:var(--gold);color:#1B1A45}
+.member p{color:var(--mute);margin-top:12px;font-size:15px}
+@media(max-width:860px){.team{grid-template-columns:1fr;max-width:420px;margin-inline:auto}}
+</style>
+<section class="band" id="team">
+<div class="wrap">
+<h2 style="text-align:center">Meet the team</h2>
+<p class="lead" style="margin:14px auto 0;text-align:center">Students, innovators and problem solvers from Avantika University, Ujjain.</p>
+<div class="team">
+<div class="member"><img src="img/rudra.jpg" alt="Rudra Pratap Singh Rana"><h3>Rudra Pratap Singh Rana</h3><span class="role">Team Member</span><p>BBA, Avantika University</p></div>
+<div class="member lead-card"><img src="img/ashi.jpg" alt="Ashi Jain"><h3>Ashi Jain</h3><span class="role">Founder</span><p>BBA, Avantika University</p></div>
+<div class="member"><img src="img/anish.jpg" alt="Anish Shaikh"><h3>Anish Shaikh</h3><span class="role">Team Member</span><p>BBA, Avantika University</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.contact{background:radial-gradient(circle at 80% 20%,rgba(122,60,200,.35),transparent 45%),var(--bg2)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+form{display:grid;gap:16px;padding:32px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:100px;resize:vertical}
+select option{color:#1B1A45}
+.done{display:none;padding:18px;border-radius:14px;background:rgba(46,158,107,.18);border:1px solid rgba(46,158,107,.5)}
+.info{display:grid;gap:14px;margin-top:26px;color:var(--mute)}
+.info b{color:var(--ink);display:block}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="contact band" id="contact">
+<div class="wrap">
+<div>
+<h2>Bring Astrix AI to your child or school</h2>
+<p class="lead" style="margin-top:16px">Book a free demo and see how your child reads with an AI buddy that listens, guides and cheers them on.</p>
+<div class="info">
+<div><b>Where we are</b>Avantika University, Ujjain, Madhya Pradesh</div>
+<div><b>Who we work with</b>Parents, teachers, government and low-fee private schools</div>
+</div>
+</div>
+<form id="demo" novalidate>
+<label for="nm">Your name<input id="nm" name="nm" required autocomplete="name"></label>
+<label for="rl">I am a<select id="rl" name="rl"><option>Parent</option><option>Teacher</option><option>School leader</option><option>Student</option></select></label>
+<label for="ph">Phone or email<input id="ph" name="ph" required></label>
+<label for="ms">Message (optional)<textarea id="ms" name="ms"></textarea></label>
+<button class="btn solid" type="submit" style="cursor:pointer;font:600 16px Inter">Request a free demo</button>
+<div class="done" id="done" role="status"></div>
+</form>
+</div>
+</section>
+
+<footer class="band" style="padding-block:32px;border-top:1px solid rgba(233,196,106,.18)">
+<div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px">
+<span style="color:var(--gold);font-weight:700;letter-spacing:.16em">✦ ASTRIX AI</span>
+<span>Learn. Read. Grow. · © 2026 Astrix AI, Avantika University, Ujjain</span>
+</div>
+</footer>
+
+<script>
+{
+const f=document.getElementById('demo'),d=document.getElementById('done');
+const btn=f.querySelector('button');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const data={name:f.nm.value.trim(),role:f.rl.value,contact:f.ph.value.trim(),message:f.ms.value.trim()};
+  d.style.display='block';
+  if(!data.name||!data.contact){d.textContent='Please add your name and a phone number or email.';return;}
+  btn.disabled=true;btn.textContent='Sending…';
+  try{
+    const r=await fetch('/api/demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||'Server error');
+    d.textContent='Thank you, '+data.name+'! Your demo request has been received. The Astrix AI team will contact you soon.';
+    f.reset();
+  }catch(err){
+    d.textContent='Sorry, we could not send your request ('+err.message+'). Please try again.';
+  }finally{btn.disabled=false;btn.textContent='Request a free demo';}
+});
+}
+</script>
+</body>
+</html>
