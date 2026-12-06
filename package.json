@@ -1,0 +1,9 @@
+{
+  "name": "astrix-ai-website",
+  "version": "2.0.0",
+  "description": "Astrix AI – AI Voice Reading Buddy website for Vercel, with Upstash Redis database",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}
